@@ -60,7 +60,7 @@ import Layout from '../layouts/Layout.astro';
           <ul class="text-sm space-y-2" style="color: var(--text-muted);">
             <li class="flex items-start gap-2">
               <span style="color: #6366f1; flex-shrink: 0;">•</span>
-              <span><strong style="color: var(--text);">API Key</strong> — Your Gemini API key is stored locally in your browser. It is only used to make direct API calls to Google's Gemini API and is never transmitted to StudyGenie servers.</span>
+              <span><strong style="color: var(--text);">API Key</strong> — AI requests are sent through our server to Google's Gemini free-tier API. You do not need your own API key.</span>
             </li>
             <li class="flex items-start gap-2">
               <span style="color: #6366f1; flex-shrink: 0;">•</span>
@@ -86,7 +86,7 @@ import Layout from '../layouts/Layout.astro';
         <h2 class="text-xl font-bold mb-3" style="color: var(--text);">3. AI Processing</h2>
         <div class="card">
           <p class="text-sm leading-relaxed mb-3" style="color: var(--text);">
-            When you use any of our AI tools (summarize, flashcards, quiz, explain, YouTube summary), the text you provide is sent directly from your browser to <strong>Google's Gemini API</strong> for processing. Here's what that means:
+            When you use any of our AI tools (summarize, flashcards, quiz, explain, YouTube summary), the text you provide is sent via our server to <strong>Google's Gemini API</strong> for processing. Here's what that means:
           </p>
           <ul class="text-sm space-y-2" style="color: var(--text-muted);">
             <li class="flex items-start gap-2">
@@ -113,7 +113,7 @@ import Layout from '../layouts/Layout.astro';
         <h2 class="text-xl font-bold mb-3" style="color: var(--text);">4. API Key Security</h2>
         <div class="card">
           <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
-            Your Gemini API key is stored exclusively in your browser's localStorage. It is never sent to StudyGenie's servers, logged, or shared with any third party. The key is used solely to authenticate requests directly with Google's Gemini API. You can remove your API key at any time by clearing your browser's localStorage.
+            You do not provide an API key. Our server holds the key and forwards your text to Google's Gemini API; we do not store your submitted text.
           </p>
         </div>
       </section>

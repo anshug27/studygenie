@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout title="AI Revision Sheet Generator - StudyGenie" description="Turn any chapter into a one-page revision sheet with key formulas, definitions and likely exam questions. Free AI tool." isTool={true}>
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-extrabold mb-3" style="color: var(--text);">📄 AI Revision Sheet</h1>
+    <p class="text-sm mb-6" style="color: var(--text-muted);">Paste a chapter or topic. Get a one-page revision sheet: key points, formulas/definitions, common mistakes and likely exam questions. Free tier AI; if today's free quota is over, try again tomorrow.</p>
+    <textarea id="input" rows="8" class="w-full p-3 rounded-xl" style="background: var(--bg-alt); color: var(--text); border:1px solid var(--border);" placeholder="Paste chapter text or type a topic, e.g. Photosynthesis Class 10"></textarea>
+    <button id="go" class="btn btn-brand mt-4">Make revision sheet</button>
+    <p id="status" class="text-sm mt-3" style="color: var(--text-muted);"></p>
+    <div id="out" class="card mt-4 text-sm leading-relaxed whitespace-pre-wrap" style="color: var(--text); display:none;"></div>
+    <p class="text-xs mt-4" style="color: var(--text-muted);">AI can make mistakes. Always verify formulas and facts against your textbook.</p>
+  </div>
+  <script is:inline>
+    document.getElementById('go').addEventListener('click', async () => {
+      const input=document.getElementById('input').value.trim(); const st=document.getElementById('status'); const out=document.getElementById('out');
+      if(!input){st.textContent='Please paste text or type a topic first.';return;}
+      st.textContent='Generating…'; out.style.display='none';
+      try{
+        const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:'Create a one-page revision sheet for a student from the following material. Sections: Key Points (bullets), Formulas & Definitions, Common Mistakes, Likely Exam Questions (5, with short answers). Plain text with clear headings.\n\n'+input.slice(0,10000)})});
+        const d=await r.json();
+        if(!r.ok){st.textContent=d.error||'AI unavailable right now.';return;}
+        st.textContent=''; out.textContent=d.text; out.style.display='block';
+      }catch(e){st.textContent='Network error. Please try again.';}
+    });
+  </script>
+</Layout>
