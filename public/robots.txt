@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://studygenie.pages.dev/sitemap.xml
+Sitemap: https://study.comparekaro.download/sitemap.xml

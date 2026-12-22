@@ -55,23 +55,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7638521765617220" crossorigin="anonymous"></script>
-
-  <!-- Google Tag Manager -->
-  <script is:inline>
-    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-XXXXXXX');
-  </script>
-  <!-- End Google Tag Manager -->
-
-  <title>{title}</title>
-</head>
-<body style="background: var(--bg); color: var(--text);">
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
   <!-- Navbar -->
@@ -145,32 +128,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </div>
   </nav>
 
-  <!-- AdSense Top Banner (tool pages) -->
-  {isTool && (
-    <div class="max-w-4xl mx-auto px-4 mt-4">
-      <div class="ad-unit" style="min-height: 90px; background: var(--bg-alt); border: 1px dashed var(--border); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-        <!-- Replace with actual AdSense code after approval -->
-        <ins class="adsbygoogle" style="display:block; width:100%; height:90px;" data-ad-client="ca-pub-7638521765617220" data-ad-slot="TOP_SLOT_ID" data-ad-format="horizontal"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      </div>
-    </div>
-  )}
-
   <!-- Main Content -->
   <main>
     <slot />
   </main>
-
-  <!-- AdSense Bottom Banner (tool pages) -->
-  {isTool && (
-    <div class="max-w-4xl mx-auto px-4 mb-8">
-      <div class="ad-unit" style="min-height: 90px; background: var(--bg-alt); border: 1px dashed var(--border); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-        <!-- Replace with actual AdSense code after approval -->
-        <ins class="adsbygoogle" style="display:block; width:100%; height:90px;" data-ad-client="ca-pub-7638521765617220" data-ad-slot="BOTTOM_SLOT_ID" data-ad-format="horizontal"></ins>
-        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-      </div>
-    </div>
-  )}
 
   <!-- Footer -->
   {!isTool && (
@@ -209,6 +170,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
               <a href="/about" class="block text-sm no-underline" style="color: var(--text-muted);">About</a>
               <a href="/privacy" class="block text-sm no-underline" style="color: var(--text-muted);">Privacy Policy</a>
               <a href="/terms" class="block text-sm no-underline" style="color: var(--text-muted);">Terms of Service</a>
+              <a href="/contact" class="block text-sm no-underline" style="color: var(--text-muted);">Contact</a>
+              <a href="/guides" class="block text-sm no-underline" style="color: var(--text-muted);">Study Guides</a>
               <a href="mailto:hello@studygenie.in" class="block text-sm no-underline" style="color: var(--text-muted);">Contact</a>
             </div>
           </div>
@@ -218,8 +181,6 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         <div class="mt-8 pt-6" style="border-top: 1px solid var(--border);">
           <div class="ad-unit mb-6" style="min-height: 90px; background: var(--bg); border: 1px dashed var(--border); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; overflow: hidden;">
             <!-- Replace with actual AdSense code after approval -->
-            <ins class="adsbygoogle" style="display:block; width:100%; height:90px;" data-ad-client="ca-pub-7638521765617220" data-ad-slot="FOOTER_SLOT_ID" data-ad-format="horizontal"></ins>
-            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
           </div>
         </div>
 
